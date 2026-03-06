@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="hero vh-100 d-flex align-items-center justify-content-center text-center">
+    <div class="glass p-5 rounded-4">
+        <h1 id="name" class="display-3 fw-bold"></h1>
+        <p id="typing" class="lead mt-3"></p>
+
+        <button onclick="showMessage()" class="btn btn-light text-danger px-5 py-2 rounded-pill shadow mt-4">
+            Read Love Letter
+        </button>
+
+        <!-- Voice Love Message Button (Added) -->
+        <button onclick="speakLove()" class="btn btn-primary mt-3 px-4 py-2 rounded-pill">
+            Hear Love Message 🎤
+        </button>
+
+    </div>
+</section>
+
+<!-- Permanent Love Message -->
+<section class="py-5 text-center">
+    <div class="container glass p-5 rounded-4">
+        <h2 class="fw-bold text-danger">Your Love Message (Saved Forever)</h2>
+        <textarea id="editableMessage" class="form-control mt-3" rows="4"></textarea>
+
+        <button onclick="saveMessage()" class="btn btn-danger mt-3">
+            Save Message Permanently
+        </button>
+
+        <p id="savedNotice" class="text-success mt-2"></p>
+    </div>
+</section>
+
+<!-- Love Message Display -->
+<section class="py-5 text-center glass">
+    <div class="container">
+        <h2 class="fw-bold">Love Letter</h2>
+        <p id="loveMessage" class="mt-3 text-light"></p>
+    </div>
+</section>
+
+<!-- Love Letter Popup -->
+<div class="modal fade" id="loveModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h5 class="modal-title">Love Letter</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          You are a beautiful part of my life.<br>
+          Your smile is like sunshine, and your presence makes everything better.<br>
+          I appreciate you more than words can say ❤️
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mp3">
+</audio>
+
+<!-- Voice Button -->
+<button onclick="speakLove()" class="btn btn-primary mt-3 px-4 py-2 rounded-pill">
+    Hear Love Message 🎤
+</button>
+
+<!-- Chatbot Section -->
+<section class="py-5 text-center">
+    <div class="container glass p-5 rounded-4">
+        <h2 class="fw-bold text-danger">Love Chat</h2>
+
+        <div id="chatBox" class="mt-3 p-3 border rounded" style="height: 200px; overflow-y: auto;">
+            <p class="text-muted">Chat with love 💬</p>
+        </div>
+
+        <input id="userInput" type="text" class="form-control mt-3" placeholder="Type a message...">
+        <button onclick="sendMessage()" class="btn btn-primary mt-3">
+            Send
+        </button>
+    </div>
+</section>
+
+<button onclick="confettiEffect()" class="btn btn-warning">
+    Celebrate 💫
+</button>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
